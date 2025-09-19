@@ -18,3 +18,21 @@ void Doctor::displayDoctor() const {
     displayPerson();
     cout << "Specialization: " << specialization << "\n";
 }
+//save to file
+void Doctor::saveTofile(ofstream &out)const{
+    out<<doctorID<<"\n";
+    out<<name<<"\n";
+    out<<age<<"\n";
+    out<<specialization<<"\n";
+}
+
+///load from file
+void Doctor::loadFromFile(ifstream &in){
+    in>>doctorID;
+    in.ignore();
+    getline(in,name);
+    in>>age;
+    in.ignore();
+    getline(in,specialization);
+}
+

@@ -1,17 +1,21 @@
 #pragma once
-#include<string>
+#include <string>
 using namespace std;
 
-class Person{
-    protected:
-        string name;
-        int age;
-        string gender;
+// Base class for Patient and Doctor
+class Person {
+protected:
+    string name;
+    int age;
 
-    public:
-        void inputPerson();
-        void displayPerson() const;
+public:
+    // Input basic details common to all persons
+    void inputPerson();
 
+    // Display basic details
+    void displayPerson() const;
 
+    // Getters (helpful later in appointments, searching, etc.)
+    string getName() const { return name; }
+    int getAge() const { return age; }
 };
-

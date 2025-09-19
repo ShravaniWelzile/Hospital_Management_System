@@ -30,3 +30,21 @@ void Appointment::displayAppointment() const {
     cout << "Date: " << date << "\n";
     cout << "Time: " << time << "\n";
 }
+// --- Save appointment record to file ---
+void Appointment::saveToFile(ofstream &out) const {
+    out << appointmentID << "\n";
+    out << patientID << "\n";
+    out << doctorID << "\n";
+    out << date << "\n";
+     out << time << "\n";
+}
+
+// --- Load appointment record from file ---
+void Appointment::loadFromFile(ifstream &in) {
+    in >> appointmentID;
+    in >> patientID;
+    in >> doctorID;
+    in.ignore();            // clear newline before reading date
+    getline(in, date);
+     getline(in, time);
+}
